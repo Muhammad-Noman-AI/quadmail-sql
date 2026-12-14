@@ -1,0 +1,74 @@
+{
+  "name": "quadmail-sql",
+  "version": "1.0.4",
+  "description": "Your own email server and webmail on Cloudflare's free plan, with Resend for sending.",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.16.0",
+  "scripts": {
+    "dev": "vite",
+    "dev:quadgentics": "vite --mode quadgentics",
+    "build": "vite build",
+    "deploy": "node scripts/deploy-guard.mjs && wrangler d1 migrations apply DB --remote && vite build && wrangler deploy",
+    "deploy:quadgentics": "wrangler d1 migrations apply DB --remote --env quadgentics && vite build --mode quadgentics && wrangler deploy",
+    "typecheck": "tsc -b",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "check": "pnpm typecheck && pnpm lint && pnpm test",
+    "cf-typegen": "wrangler types src/worker/worker-configuration.d.ts",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:quadgentics:local": "wrangler d1 migrations apply DB --local --env quadgentics",
+    "db:migrate:quadgentics": "wrangler d1 migrations apply DB --remote --env quadgentics",
+    "smoke:local": "bash scripts/smoke.sh --local",
+    "smoke:remote": "bash scripts/smoke.sh --remote",
+    "owner:password": "node scripts/set-owner-password.ts",
+    "e2e": "node test/e2e/run.mjs",
+    "e2e:setup": "node test/e2e/setup-run.mjs",
+    "backup:remote": "node scripts/backup.ts --remote",
+    "backup:local": "node scripts/backup.ts --local",
+    "icons": "node scripts/make-icons.ts",
+    "seed:local": "node scripts/seed-local.ts",
+    "site:dev": "wrangler dev --config site/wrangler.jsonc",
+    "site:deploy": "wrangler deploy --config site/wrangler.jsonc"
+  },
+  "cloudflare": {
+    "bindings": {
+      "SETUP_CODE": {
+        "description": "Any phrase of **8 or more characters** that only you know. The setup wizard on your new QuadMail asks for it, so nobody else can claim the installation first."
+      },
+      "DB": {
+        "description": "Mail metadata, users and settings (D1, created for you)."
+      },
+      "MAIL": {
+        "description": "Raw mail and attachments (R2, created for you)."
+      }
+    }
+  },
+  "dependencies": {
+    "dompurify": "^3.5.0",
+    "postal-mime": "^4.2.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.70.1",
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "jsdom": "^31.0.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1",
+    "wrangler": "^4.167.0"
+  }
+}

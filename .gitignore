@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env
+*.log
+.reticle-setup-crash.log
+# Reference copy of Mailflare (AGPL); not part of this project
+mailflare/
+
+# Agent worktrees
+.claude/
+backups/
+
+# Private planning notes (kept locally, never published)
+Master Prompt*.md

@@ -1,0 +1,4 @@
+# The Deploy to Cloudflare button asks for every value in this file as a Worker secret.
+# SETUP_CODE: any phrase of 8 or more characters only you know. The setup wizard asks for it,
+# so nobody else who finds your new QuadMail first can claim it.
+SETUP_CODE=
